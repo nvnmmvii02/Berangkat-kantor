@@ -1,0 +1,8 @@
+{
+  "appId": "com.otwkantor.jakartarush",
+  "appName": "OTW Kantor",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
