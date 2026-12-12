@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -42,9 +45,20 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
+      - name: Publish APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk otw-kantor.apk
+          if gh release view latest-apk >/dev/null 2>&1; then
+            gh release upload latest-apk otw-kantor.apk --clobber
+          else
+            gh release create latest-apk otw-kantor.apk --title "OTW Kantor APK Terbaru" --notes "Ketuk file otw-kantor.apk di bawah untuk langsung unduh dan pasang di Android."
+          fi
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: otw-kantor-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: otw-kantor.apk
           if-no-files-found: error
