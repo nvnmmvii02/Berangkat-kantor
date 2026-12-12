@@ -1,0 +1,6 @@
+{
+  "name": "OTW Kantor: Jakarta Rush",
+  "description": "Game lari 3D penuh aksi berangkat ke kantor menembus kemacetan kota urbanisasi: tukang bakso, ojek online, tukang koran, ormas, dan massa demo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
